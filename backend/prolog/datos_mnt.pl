@@ -37,10 +37,10 @@
 
 % PUNTOS
 puntos(ing, 16).
-puntos(depo_globales, 25). % reconstruido
-puntos(los_pioneros, 24). % reconstruido
-puntos(cervecero, 26). % reconstruido
-puntos(almagro, 24). % reconstruido
+puntos(depo_globales, 25). 
+puntos(los_pioneros, 24).
+puntos(cervecero, 26). 
+puntos(almagro, 24). 
 puntos(el_rejunte, 15).
 puntos(katry, 15).
 puntos(depo_funebreros, 12).
