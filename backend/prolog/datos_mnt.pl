@@ -61,10 +61,10 @@ puntos(fc_dios, 9).
 
 % GOLES A FAVOR / GOLES EN CONTRA (confirmados)
 goles(ing, 21, 18).
-% goles(depo_globales, 31, 19). 
-% goles(los_pioneros, 36, 30). 
-% goles(cervecero, 28, 18).
-% goles(almagro, 30, 4). 
+goles(depo_globales, 31, 19). 
+goles(los_pioneros, 36, 30). 
+goles(cervecero, 28, 18).
+goles(almagro, 30, 4). 
 goles(el_rejunte, 24, 9).
 goles(katry, 15, 11).
 goles(depo_funebreros, 22, 17).
