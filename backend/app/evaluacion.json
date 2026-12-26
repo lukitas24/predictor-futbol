@@ -1,0 +1,127 @@
+{
+ "temporadas": [
+  "2024-25",
+  "2025-26"
+ ],
+ "ligas": [
+  "Premier League",
+  "La Liga",
+  "Serie A",
+  "Bundesliga",
+  "Ligue 1"
+ ],
+ "partidos": 3493,
+ "error": 0.9921,
+ "error_base": 1.0764,
+ "acierta": 0.521,
+ "calibracion_partidos": [
+  {
+   "desde": 0,
+   "hasta": 0.1,
+   "casos": 185,
+   "dijo": 0.076,
+   "paso": 0.065
+  },
+  {
+   "desde": 0.1,
+   "hasta": 0.2,
+   "casos": 1386,
+   "dijo": 0.163,
+   "paso": 0.157
+  },
+  {
+   "desde": 0.2,
+   "hasta": 0.3,
+   "casos": 4196,
+   "dijo": 0.248,
+   "paso": 0.256
+  },
+  {
+   "desde": 0.3,
+   "hasta": 0.4,
+   "casos": 1710,
+   "dijo": 0.345,
+   "paso": 0.328
+  },
+  {
+   "desde": 0.4,
+   "hasta": 0.5,
+   "casos": 1309,
+   "dijo": 0.448,
+   "paso": 0.444
+  },
+  {
+   "desde": 0.5,
+   "hasta": 0.6,
+   "casos": 896,
+   "dijo": 0.547,
+   "paso": 0.541
+  },
+  {
+   "desde": 0.6,
+   "hasta": 0.7,
+   "casos": 539,
+   "dijo": 0.643,
+   "paso": 0.666
+  },
+  {
+   "desde": 0.7,
+   "hasta": 0.8,
+   "casos": 201,
+   "dijo": 0.745,
+   "paso": 0.786
+  },
+  {
+   "desde": 0.8,
+   "hasta": 1,
+   "casos": 57,
+   "dijo": 0.841,
+   "paso": 0.807
+  }
+ ],
+ "torneo_casos": 2304,
+ "calibracion_torneo": [
+  {
+   "desde": 0,
+   "hasta": 0.1,
+   "casos": 1664,
+   "dijo": 0.013,
+   "paso": 0.01
+  },
+  {
+   "desde": 0.1,
+   "hasta": 0.25,
+   "casos": 222,
+   "dijo": 0.166,
+   "paso": 0.126
+  },
+  {
+   "desde": 0.25,
+   "hasta": 0.5,
+   "casos": 190,
+   "dijo": 0.358,
+   "paso": 0.395
+  },
+  {
+   "desde": 0.5,
+   "hasta": 0.75,
+   "casos": 104,
+   "dijo": 0.608,
+   "paso": 0.635
+  },
+  {
+   "desde": 0.75,
+   "hasta": 0.9,
+   "casos": 48,
+   "dijo": 0.831,
+   "paso": 0.896
+  },
+  {
+   "desde": 0.9,
+   "hasta": 1,
+   "casos": 76,
+   "dijo": 0.966,
+   "paso": 0.987
+  }
+ ]
+}

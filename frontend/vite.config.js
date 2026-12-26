@@ -1,12 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import path from 'path' // Importante para usar `path.resolve`
 
 export default defineConfig({
   plugins: [react()],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
+  server: {
+    port: 5173,
+    // Dentro de Docker, los cambios hechos desde Windows solo se notan mirando cada tanto.
+    watch: process.env.VITE_POLLING ? { usePolling: true, interval: 500 } : undefined,
   },
 })

@@ -1,26 +1,15 @@
-FROM python:3.11-slim
+FROM python:3.12-slim-bookworm
 
 WORKDIR /app
 
-# Instalar SWI-Prolog, git y dependencias para compilar
-RUN apt-get update && apt-get install -y \
-    git \
-    swi-prolog \
-    build-essential \
-    libffi-dev \
-    && apt-get clean \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends swi-prolog-nox \
     && rm -rf /var/lib/apt/lists/*
 
-# Instalar pyswip desde GitHub
-RUN pip install git+https://github.com/yuce/pyswip.git
-
-# Copiar e instalar dependencias del proyecto
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copiar el código fuente y los archivos de Prolog
 COPY app/ .
 COPY prolog/ ./prolog/
 
-# Ejecutar el backend
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
