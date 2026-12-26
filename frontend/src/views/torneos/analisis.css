@@ -1,0 +1,70 @@
+/* Análisis del Simulador. Usa las variables de torneoView.css. */
+.tournaments-app .ft-analysis { border-color: rgba(216,255,104,.24); }
+.tournaments-app .ft-analysis.busy .ft-chance > strong, .tournaments-app .ft-analysis.busy .ft-positions-chart { opacity: .5; transition: opacity .2s .15s; }
+.tournaments-app .ft-analysis-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 16px; }
+.tournaments-app .ft-chance, .tournaments-app .ft-positions { padding: 24px; border: 1px solid var(--ft-stroke); border-radius: 18px; background: #0d1721; }
+.tournaments-app .ft-chance { display: flex; flex-direction: column; background: linear-gradient(145deg, rgba(216,255,104,.12), rgba(216,255,104,.015) 60%), #0d1721; border-color: rgba(216,255,104,.2); }
+.tournaments-app .ft-chance > strong { font-size: clamp(64px, 8.2vw, 116px); line-height: 1; letter-spacing: -.07em; color: var(--ft-lime); }
+.tournaments-app .ft-chance > span { margin-top: 8px; color: var(--ft-muted); font-size: 12.5px; }
+.tournaments-app .ft-verdict { display: flex; gap: 12px; margin-top: auto; padding-top: 20px; }
+.tournaments-app .ft-verdict svg { flex-shrink: 0; color: var(--ft-lime); margin-top: 2px; }
+.tournaments-app .ft-verdict b { font-size: 17px; letter-spacing: -.03em; }
+.tournaments-app .ft-verdict p { color: #b3c3c9; font-size: 13px; }
+
+.tournaments-app .ft-positions { display: flex; flex-direction: column; }
+.tournaments-app .ft-positions-title { color: #9cb2c0; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.tournaments-app .ft-positions-chart { display: flex; height: 210px; margin-top: 10px; }
+.tournaments-app .ft-positions-chart button { flex: 1 1 0; min-width: 0; max-width: 80px; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #a4b5c1; }
+.tournaments-app .ft-positions-chart button:hover { background: rgba(255,255,255,.05); }
+.tournaments-app .ft-positions-track { flex: 1; width: 100%; padding-top: 24px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--ft-stroke-strong); }
+.tournaments-app .ft-positions-track > span { position: relative; width: min(24px, 70%); min-height: 1px; border-radius: 4px 4px 0 0; background: #4d6070; transition: height .35s cubic-bezier(.2,.7,.2,1); }
+.tournaments-app .in .ft-positions-track > span { background: var(--ft-lime); }
+.tournaments-app .ft-positions-track em { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); font: 700 12px "Space Grotesk",sans-serif; color: var(--ft-text); white-space: nowrap; }
+.tournaments-app .ft-positions-chart small { min-width: 20px; margin-top: 6px; padding: 1px 0; border: 1px solid transparent; border-radius: 6px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tournaments-app .ft-positions-chart .in small { color: var(--ft-lime); }
+.tournaments-app .ft-positions-chart .now small { border-color: currentColor; }
+.tournaments-app .ft-positions > p { margin-top: 10px; color: var(--ft-muted); font-size: 12px; }
+
+.tournaments-app .ft-analysis-text { color: #b3c3c9; font-size: 13px; margin-bottom: 14px; }
+.tournaments-app .ft-analysis-text strong { color: var(--ft-lime); }
+.tournaments-app .ft-clear { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid var(--ft-stroke-strong); border-radius: 9px; background: #1b2832; color: var(--ft-lime); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.tournaments-app .ft-clear:hover { border-color: var(--ft-lime); }
+
+.tournaments-app .ft-key-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tournaments-app .ft-key-card { min-width: 0; padding: 16px 17px 14px; border: 1px solid var(--ft-stroke); border-radius: 14px; background: #0d1721; }
+.tournaments-app .ft-key-card.marked { border-color: rgba(216,255,104,.55); }
+.tournaments-app .ft-key-teams { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; font-size: 12.5px; font-weight: 800; }
+.tournaments-app .ft-key-teams > span { display: flex; align-items: center; gap: 9px; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+.tournaments-app .ft-key-teams > span:last-child { justify-content: flex-end; text-align: right; }
+.tournaments-app .ft-key-teams .own { color: var(--ft-lime); }
+.tournaments-app .ft-key-teams b { color: var(--ft-faint); font-size: 10px; }
+.tournaments-app .ft-key-crest { width: 27px; height: 27px; border-radius: 7px; font-size: 9px; }
+.tournaments-app .ft-key-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 13px 0 10px; }
+.tournaments-app .ft-key-options button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; border: 1px solid var(--ft-stroke-strong); border-radius: 10px; background: #15212c; color: var(--ft-text); font: 700 15px "Space Grotesk",sans-serif; transition: background .2s, border-color .2s, color .2s; }
+.tournaments-app .ft-key-options small { font: 800 9px "DM Sans",sans-serif; letter-spacing: .1em; color: #93a6b3; }
+.tournaments-app .ft-key-options button:hover { border-color: rgba(216,255,104,.6); }
+.tournaments-app .ft-key-options .best { border-color: rgba(216,255,104,.65); background: rgba(216,255,104,.11); color: var(--ft-lime); }
+.tournaments-app .ft-key-options .best small { color: #c5dd84; }
+.tournaments-app .ft-key-options .active { background: var(--ft-lime); border-color: var(--ft-lime); color: #101a16; }
+.tournaments-app .ft-key-options .active small { color: #35431b; }
+.tournaments-app .ft-key-card p { color: var(--ft-muted); font-size: 12px; min-height: 1.55em; }
+.tournaments-app .ft-key-card p strong { color: #dbe6ea; }
+
+.tournaments-app .ft-points-chart { display: flex; height: 190px; padding: 16px 16px 8px; border: 1px solid var(--ft-stroke); border-radius: 14px; background: #0d1721; }
+.tournaments-app .ft-points-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.tournaments-app .ft-points-col:hover { background: rgba(255,255,255,.05); }
+.tournaments-app .ft-points-track { flex: 1; width: 100%; padding: 0 1px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--ft-stroke-strong); }
+.tournaments-app .ft-points-track > span { width: 100%; max-width: 24px; min-height: 1px; border-radius: 4px 4px 0 0; background: var(--ft-lime); transition: height .35s cubic-bezier(.2,.7,.2,1); }
+.tournaments-app .ft-points-col small { height: 18px; margin: 4px -14px 0; font-size: 11px; color: #a4b5c1; font-variant-numeric: tabular-nums; }
+
+.tournaments-app .ft-to-end { align-self: flex-start; padding: 0; border: 0; background: transparent; color: var(--ft-lime); font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .tournaments-app .ft-analysis-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .tournaments-app .ft-key-grid { grid-template-columns: minmax(0, 1fr); }
+  .tournaments-app .ft-chance, .tournaments-app .ft-positions { padding: 18px 14px; }
+  .tournaments-app .ft-positions-chart small { font-size: 9.5px; min-width: 14px; }
+  .tournaments-app .ft-points-chart { padding: 14px 8px 6px; }
+}

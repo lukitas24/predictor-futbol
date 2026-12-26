@@ -25,6 +25,8 @@ import {
 } from "lucide-react";
 
 import "./torneoView.css";
+import Analisis from "./Analisis";
+import Escudo from "./Escudo";
 
 const formatoNumero = (valor) =>
   valor === null || valor === undefined ? "—" : valor;
@@ -54,39 +56,6 @@ const resultadoEnTexto = {
   empate: "EMPATE",
   gana_visitante: "GANA VISITANTE",
 };
-
-// =======================================================
-// COMPONENTE DE ESCUDOS
-// =======================================================
-
-function Escudo({ src, nombre, className = "" }) {
-  const [fallo, setFallo] = useState(false);
-
-  useEffect(() => setFallo(false), [src]);
-
-  return src && !fallo ? (
-    <img
-      className={`ft-crest ${className}`}
-      src={src}
-      alt=""
-      loading="lazy"
-      onError={() => setFallo(true)}
-    />
-  ) : (
-    <span
-      className={`ft-crest-placeholder ${className}`}
-      aria-hidden="true"
-    >
-      {String(nombre ?? "FC")
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((s) => s[0])
-        .join("")
-        .toUpperCase() || "FC"}
-    </span>
-  );
-}
 
 // =======================================================
 // TABLA DE POSICIONES
@@ -178,7 +147,7 @@ function TablaPosiciones({
                     {simulada && team.modificado && (
                       <span
                         className="ft-affected"
-                        title="Estadísticas modificadas"
+                        title="Termina en un puesto distinto del actual"
                       >
                         SIM
                       </span>
@@ -293,6 +262,8 @@ export default function TorneosView({
   error,
   loading,
   prediccionInfo,
+  analisis,
+  aviso,
 }) {
   const [panel, setPanel] = useState("tabla");
 
@@ -304,6 +275,9 @@ export default function TorneosView({
 
   const [limitePartidos, setLimitePartidos] =
     useState(24);
+
+  const [limiteEscenario, setLimiteEscenario] =
+    useState(12);
 
   const stage = Boolean(
     selectedTournament?.group_stage
@@ -804,6 +778,13 @@ export default function TorneosView({
                   </div>
                 </div>
 
+                {aviso && (
+                  <div className="ft-info-banner" role="status">
+                    <Info size={18} />
+                    {aviso}
+                  </div>
+                )}
+
                 {/* LÍDER */}
                 {lider && (
                   <div className="ft-leader-banner">
@@ -1110,7 +1091,10 @@ export default function TorneosView({
                           <input
                             type="number"
                             min="1"
-                            max="30"
+                            max={Math.max(
+                              matchdays.length,
+                              1
+                            )}
                             value={numFechas}
                             onChange={(e) =>
                               setNumFechas(
@@ -1119,6 +1103,23 @@ export default function TorneosView({
                             }
                             required
                           />
+
+                          {matchdays.length > 1 &&
+                            String(matchdays.length) !==
+                              String(numFechas) && (
+                              <button
+                                type="button"
+                                className="ft-to-end"
+                                onClick={() =>
+                                  setNumFechas(
+                                    String(matchdays.length)
+                                  )
+                                }
+                              >
+                                Hasta el final (
+                                {matchdays.length})
+                              </button>
+                            )}
                         </label>
 
                         <label className="ft-form-row">
@@ -1162,6 +1163,15 @@ export default function TorneosView({
                   </section>
                 )}
 
+                {/* PASO 3 - CHANCES */}
+                {analisis?.datos && (
+                  <Analisis
+                    {...analisis}
+                    analisis={analisis.datos}
+                    findLogo={findLogo}
+                  />
+                )}
+
                 {/* INFORMACIÓN DE PREDICCIÓN */}
                 {prediccionInfo && (
                   <div
@@ -1173,13 +1183,13 @@ export default function TorneosView({
                   </div>
                 )}
 
-                {/* PASO 3 - RESULTADOS */}
+                {/* PASO 4 - RESULTADOS */}
                 {result && (
                   <section className="ft-results ft-panel">
                     <div className="ft-panel-heading">
                       <div>
                         <div className="ft-kicker">
-                          PASO 03 / RESULTADOS DEL LABORATORIO
+                          PASO 04 / RESULTADOS DEL LABORATORIO
                         </div>
 
                         <h2>
@@ -1190,13 +1200,13 @@ export default function TorneosView({
                         <p>
                           Ejemplo {escenarioIndex + 1} de{" "}
                           {prediccionResultado.length}.
-                          Los escenarios son
-                          simulaciones, no pronósticos.
+                          Todos cumplen el objetivo que
+                          elegiste.
                         </p>
                       </div>
 
                       <span className="ft-result-count">
-                        {afectados} EQUIPOS AFECTADOS
+                        {afectados} CAMBIAN DE PUESTO
                       </span>
                     </div>
 
@@ -1214,7 +1224,9 @@ export default function TorneosView({
                     </div>
 
                     <div className="ft-score-grid">
-                      {result.escenario?.map((p) => (
+                      {result.escenario
+                        ?.slice(0, limiteEscenario)
+                        .map((p) => (
                         <div
                           key={p.partido_id}
                           className="ft-score-card"
@@ -1229,10 +1241,7 @@ export default function TorneosView({
                             />
 
                             <span>
-                              {p.equipo_local.replace(
-                                /_/g,
-                                " "
-                              )}
+                              {p.nombre_local}
                             </span>
                           </div>
 
@@ -1265,15 +1274,33 @@ export default function TorneosView({
                             />
 
                             <span>
-                              {p.equipo_visitante.replace(
-                                /_/g,
-                                " "
-                              )}
+                              {p.nombre_visitante}
                             </span>
                           </div>
                         </div>
                       ))}
                     </div>
+
+                    {result.escenario?.length >
+                      limiteEscenario && (
+                      <button
+                        type="button"
+                        className="ft-load-more"
+                        onClick={() =>
+                          setLimiteEscenario(
+                            (n) => n + 24
+                          )
+                        }
+                      >
+                        MOSTRAR MÁS PARTIDOS
+                        <span>
+                          (
+                          {result.escenario.length -
+                            limiteEscenario}{" "}
+                          restantes)
+                        </span>
+                      </button>
+                    )}
 
                     {/* TABLA SIMULADA */}
                     <div className="ft-results-head ft-results-head-table">
@@ -1288,7 +1315,7 @@ export default function TorneosView({
 
                       <span>
                         <span className="ft-mini-dot" />
-                        FILAS MARCADAS = SIMULADAS
+                        FILAS MARCADAS = CAMBIAN DE PUESTO
                       </span>
                     </div>
 
