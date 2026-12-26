@@ -21,11 +21,15 @@ case "$1" in
     echo "Reiniciando servicio $2..."
     docker compose -f "$SCRIPT_DIR/docker-compose.yml" restart "$2"
     ;;
+  test )
+    echo "Corriendo los tests del backend..."
+    docker compose -f "$SCRIPT_DIR/docker-compose.yml" exec backend python -m pytest -q tests
+    ;;
   restart-all )
     echo "Reiniciando todos los contenedores..."
     docker compose -f "$SCRIPT_DIR/docker-compose.yml" restart
     ;;
   * )
-    echo "Opción inválida. Usá: build | up | down | restart <servicio> | restart-all"
+    echo "Opción inválida. Usá: build | up | down | restart <servicio> | restart-all | test"
     ;;
 esac
